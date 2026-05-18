@@ -1,0 +1,20 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lab2_dicehaven
+    ports:
+      - "8001:8001"        # порт 8001, щоб не конфліктувало з lab1
+    volumes:
+      - .:/app             # монтуємо папку — зміни одразу видно без rebuild
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+# ── Як запустити ──────────────────────────────────────────────
+# Зібрати і запустити:    docker compose up --build
+# Запустити у фоні:       docker compose up -d
+# Зупинити:               docker compose down
+# Переглянути логи:       docker compose logs -f

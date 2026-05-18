@@ -1,0 +1,9 @@
+[project]
+name = "lab2-web"
+version = "1.0.0"
+description = "ЛР №2 — DOM & BOM (FastAPI бекенд)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.29.0",
+]
