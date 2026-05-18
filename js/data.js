@@ -187,4 +187,45 @@ export const PRODUCTS = [
         playTime: "90-120 хв"
     }
 ];
-export const GALLERY_ITEMS = [];
+export const GALLERY_ITEMS = [
+    {
+        id: 1,
+        image: "img/gallery_1.webp",
+        title: "Турнір з Catan 2025"
+    },
+    {
+        id: 2,
+        image: "img/gallery_2.webp",
+        title: "Розпаковка Gloomhaven"
+    },
+    {
+        id: 3,
+        image: "img/gallery_3.webp",
+        title: "Вечірка з Вибуховими кошенятами"
+    },
+    {
+        id: 4,
+        image: "img/gallery_4.webp",
+        title: "Клуб любителів Ticket to Ride"
+    },
+    {
+        id: 5,
+        image: "img/gallery_5.webp",
+        title: "Емоції від перемоги в Пандемію"
+    },
+    {
+        id: 6,
+        image: "img/gallery_6.webp",
+        title: "Дизайн компонентів Крила"
+    },
+    {
+        id: 7,
+        image: "img/gallery_7.webp",
+        title: "Корпоратив за настільними іграми"
+    },
+    {
+        id: 8,
+        image: "img/gallery_8.webp",
+        title: "Нові надходження на складах"
+    }
+];
