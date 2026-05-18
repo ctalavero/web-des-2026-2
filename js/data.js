@@ -61,5 +61,130 @@ export const NEWS_DATA = [
         content: "DiceHaven розпочинає співпрацю з новим видавництвом 'Ігрокуб'. Вже наступного тижня на наші полиці надійдуть їхні перші локалізації: 'Таємниці лісу' та 'Космічні пірати'. Підтримуймо українське!"
     }
 ];
-export const PRODUCTS = [];
+export const PRODUCTS = [
+    {
+        id: 1,
+        name: "Catan (Колонізатори)",
+        type: "strategy",
+        price: 1850,
+        oldPrice: 2200,
+        description: "Легендарна стратегія, де гравці колонізують острів Катан, видобуваючи ресурси та будуючи поселення.",
+        image: "img/product_catan.webp",
+        tags: ["ресурси", "торгівля", "острів"],
+        rating: 4.8,
+        players: "3-4",
+        playTime: "60-120 хв"
+    },
+    {
+        id: 2,
+        name: "Ticket to Ride: Europe",
+        type: "strategy",
+        price: 2100,
+        description: "Прокладайте залізничні маршрути через всю Європу. Прості правила та глибока стратегія.",
+        image: "img/product_ttr.webp",
+        tags: ["поїзди", "маршрути", "сім'я"],
+        rating: 4.9,
+        players: "2-5",
+        playTime: "30-60 хв"
+    },
+    {
+        id: 3,
+        name: "Уно (UNO)",
+        type: "card",
+        price: 250,
+        oldPrice: 300,
+        description: "Найвідоміша карткова гра у світі. Мета — першим позбутися всіх карт.",
+        image: "img/product_uno.webp",
+        tags: ["швидка", "кольори", "сім'я"],
+        rating: 4.5,
+        players: "2-10",
+        playTime: "15-30 хв"
+    },
+    {
+        id: 4,
+        name: "Вибухові кошенята",
+        type: "card",
+        price: 850,
+        description: "Карткова версія російської рулетки з кошенятами, лазерами та козлами.",
+        image: "img/product_kittens.webp",
+        tags: ["весело", "рулетка", "гумор"],
+        rating: 4.7,
+        players: "2-5",
+        playTime: "15 хв"
+    },
+    {
+        id: 5,
+        name: "Пандемія (Pandemic)",
+        type: "coop",
+        price: 1950,
+        description: "Кооперативна гра, де ви працюєте разом, щоб врятувати світ від чотирьох небезпечних хвороб.",
+        image: "img/product_pandemic.webp",
+        tags: ["хвороби", "порятунок світу", "кооператив"],
+        rating: 4.8,
+        players: "2-4",
+        playTime: "45-60 хв"
+    },
+    {
+        id: 6,
+        name: "Gloomhaven (Похмура гавань)",
+        type: "coop",
+        price: 6500,
+        oldPrice: 7200,
+        description: "Масштабна кооперативна гра з тактичними боями та розвитком персонажів.",
+        image: "img/product_gloomhaven.webp",
+        tags: ["рпг", "фентезі", "кампанія"],
+        rating: 5.0,
+        players: "1-4",
+        playTime: "60-120 хв"
+    },
+    {
+        id: 7,
+        name: "Codenames (Кодові імена)",
+        type: "party",
+        price: 950,
+        description: "Шпигунська гра на асоціації, де команди намагаються вгадати слова за підказками капітанів.",
+        image: "img/product_codenames.webp",
+        tags: ["слова", "асоціації", "шпигуни"],
+        rating: 4.9,
+        players: "2-8",
+        playTime: "15 хв"
+    },
+    {
+        id: 8,
+        name: "Еліас (Alias)",
+        type: "party",
+        price: 750,
+        oldPrice: 850,
+        description: "Класична гра на пояснення слів на час. Ідеально для великих компаній.",
+        image: "img/product_alias.webp",
+        tags: ["пояснення", "час", "слова"],
+        rating: 4.6,
+        players: "4+",
+        playTime: "45-60 хв"
+    },
+    {
+        id: 9,
+        name: "Крила (Wingspan)",
+        type: "strategy",
+        price: 2600,
+        description: "Конкурентна гра про залучення птахів до своїх заповідників. Чудові ілюстрації.",
+        image: "img/product_wingspan.webp",
+        tags: ["птахи", "красива", "ресурси"],
+        rating: 4.9,
+        players: "1-5",
+        playTime: "40-70 хв"
+    },
+    {
+        id: 10,
+        name: "Острів духів (Spirit Island)",
+        type: "coop",
+        price: 3800,
+        description: "Кооперативна гра, де ви граєте за духів природи, які захищають свій острів від колонізаторів.",
+        image: "img/product_spirit.webp",
+        tags: ["духи", "складна", "кооператив"],
+        rating: 4.8,
+        players: "1-4",
+        playTime: "90-120 хв"
+    }
+];
 export const GALLERY_ITEMS = [];
