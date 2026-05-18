@@ -69,7 +69,7 @@ export const PRODUCTS = [
         price: 1850,
         oldPrice: 2200,
         description: "Легендарна стратегія, де гравці колонізують острів Катан, видобуваючи ресурси та будуючи поселення.",
-        image: "img/product_catan.webp",
+        image: "https://images.unsplash.com/photo-1611891487122-207579d67d98?auto=format&fit=crop&q=80&w=800",
         tags: ["ресурси", "торгівля", "острів"],
         rating: 4.8,
         players: "3-4",
@@ -81,7 +81,7 @@ export const PRODUCTS = [
         type: "strategy",
         price: 2100,
         description: "Прокладайте залізничні маршрути через всю Європу. Прості правила та глибока стратегія.",
-        image: "img/product_ttr.webp",
+        image: "https://images.unsplash.com/photo-1585504198199-20277593b94f?auto=format&fit=crop&q=80&w=800",
         tags: ["поїзди", "маршрути", "сім'я"],
         rating: 4.9,
         players: "2-5",
@@ -94,7 +94,7 @@ export const PRODUCTS = [
         price: 250,
         oldPrice: 300,
         description: "Найвідоміша карткова гра у світі. Мета — першим позбутися всіх карт.",
-        image: "img/product_uno.webp",
+        image: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?auto=format&fit=crop&q=80&w=800",
         tags: ["швидка", "кольори", "сім'я"],
         rating: 4.5,
         players: "2-10",
@@ -106,7 +106,7 @@ export const PRODUCTS = [
         type: "card",
         price: 850,
         description: "Карткова версія російської рулетки з кошенятами, лазерами та козлами.",
-        image: "img/product_kittens.webp",
+        image: "https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&q=80&w=800",
         tags: ["весело", "рулетка", "гумор"],
         rating: 4.7,
         players: "2-5",
@@ -118,7 +118,7 @@ export const PRODUCTS = [
         type: "coop",
         price: 1950,
         description: "Кооперативна гра, де ви працюєте разом, щоб врятувати світ від чотирьох небезпечних хвороб.",
-        image: "img/product_pandemic.webp",
+        image: "https://images.unsplash.com/photo-1584483766114-2cea6facdf57?auto=format&fit=crop&q=80&w=800",
         tags: ["хвороби", "порятунок світу", "кооператив"],
         rating: 4.8,
         players: "2-4",
@@ -131,7 +131,7 @@ export const PRODUCTS = [
         price: 6500,
         oldPrice: 7200,
         description: "Масштабна кооперативна гра з тактичними боями та розвитком персонажів.",
-        image: "img/product_gloomhaven.webp",
+        image: "https://images.unsplash.com/photo-1610890716175-1a84f3ccab39?auto=format&fit=crop&q=80&w=800",
         tags: ["рпг", "фентезі", "кампанія"],
         rating: 5.0,
         players: "1-4",
@@ -143,7 +143,7 @@ export const PRODUCTS = [
         type: "party",
         price: 950,
         description: "Шпигунська гра на асоціації, де команди намагаються вгадати слова за підказками капітанів.",
-        image: "img/product_codenames.webp",
+        image: "https://images.unsplash.com/photo-1593814681464-eef5af2b0628?auto=format&fit=crop&q=80&w=800",
         tags: ["слова", "асоціації", "шпигуни"],
         rating: 4.9,
         players: "2-8",
@@ -156,7 +156,7 @@ export const PRODUCTS = [
         price: 750,
         oldPrice: 850,
         description: "Класична гра на пояснення слів на час. Ідеально для великих компаній.",
-        image: "img/product_alias.webp",
+        image: "https://images.unsplash.com/photo-1517554558285-802c63286377?auto=format&fit=crop&q=80&w=800",
         tags: ["пояснення", "час", "слова"],
         rating: 4.6,
         players: "4+",
@@ -168,7 +168,7 @@ export const PRODUCTS = [
         type: "strategy",
         price: 2600,
         description: "Конкурентна гра про залучення птахів до своїх заповідників. Чудові ілюстрації.",
-        image: "img/product_wingspan.webp",
+        image: "https://images.unsplash.com/photo-1555663737-1e5f8f533be1?auto=format&fit=crop&q=80&w=800",
         tags: ["птахи", "красива", "ресурси"],
         rating: 4.9,
         players: "1-5",
@@ -180,7 +180,7 @@ export const PRODUCTS = [
         type: "coop",
         price: 3800,
         description: "Кооперативна гра, де ви граєте за духів природи, які захищають свій острів від колонізаторів.",
-        image: "img/product_spirit.webp",
+        image: "https://images.unsplash.com/photo-1618826500474-0f2d22b6271c?auto=format&fit=crop&q=80&w=800",
         tags: ["духи", "складна", "кооператив"],
         rating: 4.8,
         players: "1-4",
@@ -190,42 +190,42 @@ export const PRODUCTS = [
 export const GALLERY_ITEMS = [
     {
         id: 1,
-        image: "img/gallery_1.webp",
+        image: "https://images.unsplash.com/photo-1588666305173-04508492066c?auto=format&fit=crop&q=80&w=600",
         title: "Турнір з Catan 2025"
     },
     {
         id: 2,
-        image: "img/gallery_2.webp",
+        image: "https://images.unsplash.com/photo-1633519896791-744a5fc3671f?auto=format&fit=crop&q=80&w=600",
         title: "Розпаковка Gloomhaven"
     },
     {
         id: 3,
-        image: "img/gallery_3.webp",
+        image: "https://images.unsplash.com/photo-1628155930542-3c7a64e2c833?auto=format&fit=crop&q=80&w=600",
         title: "Вечірка з Вибуховими кошенятами"
     },
     {
         id: 4,
-        image: "img/gallery_4.webp",
+        image: "https://images.unsplash.com/photo-1542152637-29d91f24b2f2?auto=format&fit=crop&q=80&w=600",
         title: "Клуб любителів Ticket to Ride"
     },
     {
         id: 5,
-        image: "img/gallery_5.webp",
+        image: "https://images.unsplash.com/photo-1614051010188-f5d6f1a4df06?auto=format&fit=crop&q=80&w=600",
         title: "Емоції від перемоги в Пандемію"
     },
     {
         id: 6,
-        image: "img/gallery_6.webp",
+        image: "https://images.unsplash.com/photo-1516381665495-2dbd4b2e6750?auto=format&fit=crop&q=80&w=600",
         title: "Дизайн компонентів Крила"
     },
     {
         id: 7,
-        image: "img/gallery_7.webp",
+        image: "https://images.unsplash.com/photo-1560067645-cb51bd205f9c?auto=format&fit=crop&q=80&w=600",
         title: "Корпоратив за настільними іграми"
     },
     {
         id: 8,
-        image: "img/gallery_8.webp",
+        image: "https://images.unsplash.com/photo-1606503153255-59d8b8b82176?auto=format&fit=crop&q=80&w=600",
         title: "Нові надходження на складах"
     }
 ];

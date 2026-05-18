@@ -26,10 +26,13 @@ let state = {
 
 // Зірочки рейтингу
 const renderStars = (rating) => {
-    const fullStars = Math.floor(rating);
-    const hasHalfStar = rating % 1 >= 0.5;
-    priceMin: null,
-    priceMax: null
+    let stars = '';
+    for (let i = 1; i <= 5; i++) {
+        if (i <= rating) stars += '<span class="star full">★</span>';
+        else if (i - 0.5 <= rating) stars += '<span class="star half">★</span>';
+        else stars += '<span class="star empty">☆</span>';
+    }
+    return stars;
 };
 
 const renderProducts = (productsToRender) => {
@@ -53,12 +56,14 @@ const renderProducts = (productsToRender) => {
         // Анімація появи
         article.style.animation = 'slideDown 0.4s ease-out forwards';
         
-        // Розрахунок старої ціни, якщо є знижка
+        // Розрахунок знижки, якщо є стара ціна
         let priceHtml = '';
-        if (p.discount > 0) {
-            const oldPrice = Math.round(p.price / (1 - p.discount / 100));
+        let badgeHtml = '';
+        if (p.oldPrice && p.oldPrice > p.price) {
+            const discountPercent = Math.round((1 - p.price / p.oldPrice) * 100);
+            badgeHtml = `<div class="product-card__badge">-${discountPercent}%</div>`;
             priceHtml = `
-                <div class="product-card__price-old">${oldPrice} ₴</div>
+                <div class="product-card__price-old">${p.oldPrice} ₴</div>
                 <div class="product-card__price">${p.price} ₴</div>
             `;
         } else {
@@ -78,7 +83,7 @@ const renderProducts = (productsToRender) => {
 
         article.innerHTML = `
             <div class="product-card__image-wrapper">
-                ${p.discount > 0 ? `<div class="product-card__badge">-${p.discount}%</div>` : ''}
+                ${badgeHtml}
                 <div class="product-card__image-fallback">🎲</div>
                 <img class="product-card__image" src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
             </div>

@@ -42,17 +42,18 @@ const renderNews = () => {
                     <time class="news-item__date" datetime="${news.date}">${new Date(news.date).toLocaleDateString('uk-UA')}</time>
                 </div>
                 <h3 class="news-item__title">${news.title}</h3>
-                <span class="news-item__icon" aria-hidden="true">▼</span>
+                <button class="news-item__toggle" type="button" tabindex="-1" aria-hidden="true">▼</button>
             </div>
-            <div class="news-item__content" id="${contentId}" role="region" aria-labelledby="${headerId}" hidden>
-                <div class="news-item__inner">
+            <div class="news-item__body" id="${contentId}" role="region" aria-labelledby="${headerId}" hidden>
+                <div class="news-item__content">
                     <p>${news.content}</p>
                 </div>
             </div>
         `;
         
         const header = article.querySelector('.news-item__header');
-        const content = article.querySelector('.news-item__content');
+        const body = article.querySelector('.news-item__body');
+        const toggleBtn = article.querySelector('.news-item__toggle');
         
         const toggleAccordion = () => {
             const isExpanded = article.classList.contains('news-item--expanded');
@@ -61,9 +62,9 @@ const renderNews = () => {
             document.querySelectorAll('.news-item').forEach(item => {
                 if (item !== article) {
                     item.classList.remove('news-item--expanded');
-                    const otherContent = item.querySelector('.news-item__content');
+                    const otherBody = item.querySelector('.news-item__body');
                     const otherHeader = item.querySelector('.news-item__header');
-                    if (otherContent) otherContent.hidden = true;
+                    if (otherBody) otherBody.hidden = true;
                     if (otherHeader) otherHeader.setAttribute('aria-expanded', 'false');
                 }
             });
@@ -71,11 +72,11 @@ const renderNews = () => {
             // Тоглимо поточну
             if (isExpanded) {
                 article.classList.remove('news-item--expanded');
-                content.hidden = true;
+                body.hidden = true;
                 header.setAttribute('aria-expanded', 'false');
             } else {
                 article.classList.add('news-item--expanded');
-                content.hidden = false;
+                body.hidden = false;
                 header.setAttribute('aria-expanded', 'true');
             }
         };
