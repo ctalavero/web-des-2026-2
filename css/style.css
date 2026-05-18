@@ -1222,3 +1222,128 @@ a { text-decoration: none; color: inherit; }
     text-align: center;
     margin-top: 2rem;
 }
+
+/* =====================================================
+   BOM ЕЛЕМЕНТИ (Підписка, Реклама, Скрол)
+   ===================================================== */
+/* Панель підписки (немодальне вікно знизу) */
+.subscription-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--bg-nav);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border-accent);
+    padding: 1rem 2rem;
+    z-index: 1000;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+    animation: slideUp 0.5s ease-out forwards;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.subscription-bar__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.subscription-bar__text {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.subscription-bar__text strong {
+    color: var(--accent-light);
+    display: block;
+    font-size: 1.05rem;
+}
+
+.subscription-bar__icon {
+    font-size: 2rem;
+    animation: bellShake 2s infinite;
+}
+
+@keyframes bellShake {
+    0%, 100% { transform: rotate(0); }
+    10%, 30%, 50% { transform: rotate(10deg); }
+    20%, 40% { transform: rotate(-10deg); }
+    60% { transform: rotate(0); }
+}
+
+.subscription-bar__actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Модальне вікно реклами */
+.modal--ad {
+    text-align: center;
+    padding: 3rem;
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-card-alt));
+}
+
+.ad-modal__badge {
+    display: inline-block;
+    background: var(--error);
+    color: #fff;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+}
+
+.ad-modal__title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.ad-modal__text {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.ad-modal__close {
+    margin-top: 2rem;
+    width: 100%;
+}
+
+/* Кнопка прокрутки вгору */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 5px 15px var(--accent-glow);
+    z-index: 999; /* Нижче ніж overlay і drawer */
+    transition: transform var(--transition), background var(--transition);
+}
+
+.scroll-top-btn:hover {
+    background: var(--accent-light);
+    transform: translateY(-5px);
+}
