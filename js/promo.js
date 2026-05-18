@@ -37,12 +37,19 @@ subNoBtn.addEventListener('click', () => handleSubscribeClick(false));
 
 // ========== РЕКЛАМНЕ ВІКНО З ТАЙМЕРОМ ==========
 const showAdModal = () => {
-    // Перевіряємо, чи показували рекламу в цій сесії
-    if (sessionStorage.getItem('adShown')) return;
-    sessionStorage.setItem('adShown', 'true');
+    // Показуємо рекламу раз на 24 години (localStorage замість sessionStorage)
+    const lastShown = localStorage.getItem('adShownDate');
+    const now = new Date().getTime();
+    if (lastShown && now - parseInt(lastShown, 10) < 24 * 60 * 60 * 1000) {
+        return; 
+    }
+    localStorage.setItem('adShownDate', now.toString());
 
     adOverlay.hidden = false;
     document.body.style.overflow = 'hidden';
+
+    // Focus Trap
+    adCatalogLink.focus();
 
     let secondsLeft = AD_TIMER_SECONDS;
     adCloseBtn.disabled = true;

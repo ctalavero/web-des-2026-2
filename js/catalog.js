@@ -28,71 +28,84 @@ let state = {
 const renderStars = (rating) => {
     const fullStars = Math.floor(rating);
     const hasHalfStar = rating % 1 >= 0.5;
-    let starsHtml = '';
-    
-    for (let i = 0; i < 5; i++) {
-        if (i < fullStars) {
-            starsHtml += '<span class="star full">★</span>';
-        } else if (i === fullStars && hasHalfStar) {
-            starsHtml += '<span class="star half">★</span>'; // В ідеалі тут пів-зірки, але для простоти
-        } else {
-            starsHtml += '<span class="star empty">☆</span>';
-        }
-    }
-    return starsHtml;
+    priceMin: null,
+    priceMax: null
 };
 
-// Рендер однієї картки
-const createProductCard = (product) => {
-    const card = document.createElement('div');
-    card.className = 'product-card';
-    
-    // Перевірка знижки
-    let badgeHtml = '';
-    let priceHtml = '';
-    if (product.oldPrice) {
-        const discount = Math.round((1 - product.price / product.oldPrice) * 100);
-        badgeHtml = `<span class="product-card__badge">-${discount}%</span>`;
-        priceHtml = `
-            <span class="product-card__price-old mono">${product.oldPrice} ₴</span>
-            <span class="product-card__price mono">${product.price} ₴</span>
-        `;
-    } else {
-        priceHtml = `<span class="product-card__price mono">${product.price} ₴</span>`;
+const renderProducts = (productsToRender) => {
+    // Якщо немає результатів
+    if (productsToRender.length === 0) {
+        gridEl.innerHTML = '';
+        emptyMsgEl.hidden = false;
+        countEl.textContent = 'Знайдено: 0';
+        return;
     }
 
-    card.innerHTML = `
-        <div class="product-card__image-wrapper">
-            ${badgeHtml}
-            <div class="product-card__image-fallback">🎲</div>
-            <img src="${product.image}" alt="${product.name}" class="product-card__image" loading="lazy" onerror="this.style.display='none'">
-        </div>
-        <div class="product-card__body">
-            <h3 class="product-card__title">${product.name}</h3>
-            
-            <div class="product-card__meta">
-                <span title="Кількість гравців">👥 ${product.players}</span>
-                <span title="Час партії">⏱️ ${product.playTime}</span>
-            </div>
-            
-            <p class="product-card__desc">${product.description}</p>
-            
-            <div class="product-card__footer">
-                <div class="product-card__rating" title="Рейтинг: ${product.rating}">
-                    ${renderStars(product.rating)}
-                </div>
-                <div class="product-card__pricing">
-                    ${priceHtml}
-                </div>
-            </div>
-            
-            <button class="btn btn--primary btn--full add-to-cart-btn" data-id="${product.id}" type="button">
-                🛒 В кошик
-            </button>
-        </div>
-    `;
+    emptyMsgEl.hidden = true;
+    countEl.textContent = `Знайдено: ${productsToRender.length}`;
+    
+    // Використовуємо DocumentFragment для продуктивності (менше reflow/repaint)
+    const fragment = document.createDocumentFragment();
 
-    return card;
+    productsToRender.forEach(p => {
+        const article = document.createElement('article');
+        article.className = 'product-card';
+        // Анімація появи
+        article.style.animation = 'slideDown 0.4s ease-out forwards';
+        
+        // Розрахунок старої ціни, якщо є знижка
+        let priceHtml = '';
+        if (p.discount > 0) {
+            const oldPrice = Math.round(p.price / (1 - p.discount / 100));
+            priceHtml = `
+                <div class="product-card__price-old">${oldPrice} ₴</div>
+                <div class="product-card__price">${p.price} ₴</div>
+            `;
+        } else {
+            priceHtml = `<div class="product-card__price">${p.price} ₴</div>`;
+        }
+
+        // Рендер зірочок рейтингу
+        const renderStars = (rating) => {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) stars += '<span class="star full">★</span>';
+                else if (i - 0.5 <= rating) stars += '<span class="star half">★</span>';
+                else stars += '<span class="star empty">☆</span>';
+            }
+            return stars;
+        };
+
+        article.innerHTML = `
+            <div class="product-card__image-wrapper">
+                ${p.discount > 0 ? `<div class="product-card__badge">-${p.discount}%</div>` : ''}
+                <div class="product-card__image-fallback">🎲</div>
+                <img class="product-card__image" src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="product-card__body">
+                <h3 class="product-card__title">${p.name}</h3>
+                <div class="product-card__meta">
+                    <span>⏳ ${p.playTime}</span>
+                    <span>👥 ${p.players}</span>
+                </div>
+                <p class="product-card__desc">${p.description}</p>
+                <div class="product-card__footer">
+                    <div class="product-card__rating" aria-label="Рейтинг: ${p.rating} з 5">
+                        ${renderStars(p.rating)}
+                    </div>
+                    <div class="product-card__pricing">
+                        ${priceHtml}
+                    </div>
+                </div>
+                <button class="btn btn--primary add-to-cart-btn" data-id="${p.id}" type="button">🛒 В кошик</button>
+            </div>
+        `;
+        fragment.appendChild(article);
+    });
+
+    // Очищаємо контейнер і вставляємо всі елементи за один раз
+    gridEl.innerHTML = '';
+    gridEl.appendChild(fragment);
 };
 
 // Головна функція фільтрації та рендеру
@@ -114,8 +127,13 @@ const applyFiltersAndRender = () => {
         filtered = filtered.filter(p => p.type === state.category);
     }
 
-    // 3. Ціна
-    filtered = filtered.filter(p => p.price >= state.priceMin && p.price <= state.priceMax);
+    // Фільтр по ціні (безпечний парсинг)
+    if (state.priceMin !== null) {
+        filtered = filtered.filter(p => p.price >= state.priceMin);
+    }
+    if (state.priceMax !== null) {
+        filtered = filtered.filter(p => p.price <= state.priceMax);
+    }
 
     // 4. Сортування
     filtered.sort((a, b) => {
@@ -129,20 +147,7 @@ const applyFiltersAndRender = () => {
         }
     });
 
-    // Очищаємо грід
-    gridEl.innerHTML = '';
-    
-    // Рендер
-    if (filtered.length === 0) {
-        emptyMsgEl.hidden = false;
-        countEl.textContent = `Знайдено: 0`;
-    } else {
-        emptyMsgEl.hidden = true;
-        countEl.textContent = `Знайдено товарів: ${filtered.length}`;
-        filtered.forEach(p => {
-            gridEl.appendChild(createProductCard(p));
-        });
-    }
+    renderProducts(filtered);
 };
 
 // Обробники подій
@@ -167,12 +172,13 @@ sortSelect.addEventListener('change', (e) => {
 });
 
 // Ціновий діапазон
-priceApplyBtn.addEventListener('click', () => {
-    const minVal = parseFloat(priceMinInput.value);
-    const maxVal = parseFloat(priceMaxInput.value);
+document.getElementById('price-apply-btn').addEventListener('click', () => {
+    const minInput = document.getElementById('price-min').value;
+    const maxInput = document.getElementById('price-max').value;
     
-    state.priceMin = !isNaN(minVal) ? minVal : 0;
-    state.priceMax = !isNaN(maxVal) ? maxVal : Infinity;
+    // Кращий парсинг пустих значень
+    state.priceMin = minInput === '' ? null : Math.max(0, parseFloat(minInput) || 0);
+    state.priceMax = maxInput === '' ? null : Math.max(0, parseFloat(maxInput) || Infinity);
     
     applyFiltersAndRender();
 });

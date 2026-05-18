@@ -182,7 +182,8 @@ a { text-decoration: none; color: inherit; }
 
 .section__container {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1600px;
+    padding: 0 1rem;
 }
 
 .section__header {
@@ -219,7 +220,7 @@ a { text-decoration: none; color: inherit; }
 
 .topbar__inner {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1600px;
     padding: 0 2rem;
     display: flex;
     align-items: center;
@@ -433,7 +434,7 @@ a { text-decoration: none; color: inherit; }
 .carousel {
     position: relative;
     width: 100%;
-    max-width: 1200px;
+    max-width: 1600px;
     height: 400px;
     margin: 0 auto;
     overflow: hidden;
@@ -498,7 +499,7 @@ a { text-decoration: none; color: inherit; }
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    max-width: 600px;
+    max-width: 800px;
 }
 
 .carousel__badge {
@@ -773,8 +774,8 @@ a { text-decoration: none; color: inherit; }
 .news-list {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    max-width: 800px;
+    gap: 1.5rem;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
@@ -1158,7 +1159,7 @@ a { text-decoration: none; color: inherit; }
    ===================================================== */
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 1.5rem;
     margin-bottom: 2rem;
 }
@@ -1245,7 +1246,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .subscription-bar__inner {
-    max-width: 1200px;
+    max-width: 1600px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;

@@ -5,91 +5,95 @@ import { NEWS_DATA } from './data.js';
 
 const newsListEl = document.getElementById('news-list');
 
-const getStatusIcon = (status) => {
-    switch(status) {
-        case 'important': return '⚠️';
-        case 'critical': return '<span class="pulse-icon">🔴</span>';
-        default: return '📰';
-    }
-};
-
-const getStatusLabel = (status) => {
-    switch(status) {
-        case 'important': return 'Важливо';
-        case 'critical': return 'Дуже важливо';
-        default: return 'Новина';
-    }
-};
-
-const initNews = () => {
+const renderNews = () => {
     if (!newsListEl) return;
-
-    // Очищаємо контейнер
     newsListEl.innerHTML = '';
+    
+    const fragment = document.createDocumentFragment();
 
     // Сортуємо новини хронологічно (найновіші перші)
     const sortedNews = [...NEWS_DATA].sort((a, b) => new Date(b.date) - new Date(a.date));
 
-    // Рендеримо новини
-    sortedNews.forEach(news => {
+    sortedNews.forEach((news) => {
+        let statusHtml = '';
+        let statusClass = '';
+
+        if (news.status === 'important') {
+            statusClass = 'news-item--important';
+            statusHtml = '<span class="news-item__badge news-item__badge--warn">⚠️ ВАЖЛИВО</span>';
+        } else if (news.status === 'critical') {
+            statusClass = 'news-item--critical';
+            statusHtml = '<span class="news-item__badge news-item__badge--error"><span class="pulse"></span> ДУЖЕ ВАЖЛИВО</span>';
+        } else {
+            statusHtml = '<span class="news-item__badge">📰 НОВИНА</span>';
+        }
+
         const article = document.createElement('article');
-        article.className = `news-item news-item--${news.status}`;
+        article.className = `news-item ${statusClass}`;
+        article.setAttribute('data-id', news.id);
         
-        // Форматуємо дату (DD.MM.YYYY)
-        const dateObj = new Date(news.date);
-        const formattedDate = dateObj.toLocaleDateString('uk-UA');
+        const headerId = `news-header-${news.id}`;
+        const contentId = `news-content-${news.id}`;
 
         article.innerHTML = `
-            <div class="news-item__header">
+            <div class="news-item__header" id="${headerId}" role="button" aria-expanded="false" aria-controls="${contentId}" tabindex="0">
                 <div class="news-item__meta">
-                    <span class="news-item__icon">${getStatusIcon(news.status)}</span>
-                    <span class="news-item__status-label">${getStatusLabel(news.status)}</span>
-                    <span class="news-item__date">${formattedDate}</span>
+                    ${statusHtml}
+                    <time class="news-item__date" datetime="${news.date}">${new Date(news.date).toLocaleDateString('uk-UA')}</time>
                 </div>
                 <h3 class="news-item__title">${news.title}</h3>
-                <p class="news-item__summary">${news.summary}</p>
-                <button class="news-item__toggle" type="button" aria-expanded="false" aria-label="Розгорнути новину">
-                    <span class="news-item__toggle-icon">▼</span>
-                </button>
+                <span class="news-item__icon" aria-hidden="true">▼</span>
             </div>
-            <div class="news-item__body" hidden>
-                <div class="news-item__content">
-                    ${news.content}
+            <div class="news-item__content" id="${contentId}" role="region" aria-labelledby="${headerId}" hidden>
+                <div class="news-item__inner">
+                    <p>${news.content}</p>
                 </div>
             </div>
         `;
-
-        // Обробник кліку для акордеону
-        const header = article.querySelector('.news-item__header');
-        const body = article.querySelector('.news-item__body');
-        const toggleBtn = article.querySelector('.news-item__toggle');
         
-        header.addEventListener('click', () => {
+        const header = article.querySelector('.news-item__header');
+        const content = article.querySelector('.news-item__content');
+        
+        const toggleAccordion = () => {
             const isExpanded = article.classList.contains('news-item--expanded');
             
-            // Згортаємо всі інші новини (необов'язково, але робить акордеон "чистим")
+            // Згортаємо всі інші новини
             document.querySelectorAll('.news-item').forEach(item => {
                 if (item !== article) {
                     item.classList.remove('news-item--expanded');
-                    item.querySelector('.news-item__body').hidden = true;
-                    item.querySelector('.news-item__toggle').setAttribute('aria-expanded', 'false');
+                    const otherContent = item.querySelector('.news-item__content');
+                    const otherHeader = item.querySelector('.news-item__header');
+                    if (otherContent) otherContent.hidden = true;
+                    if (otherHeader) otherHeader.setAttribute('aria-expanded', 'false');
                 }
             });
 
             // Тоглимо поточну
             if (isExpanded) {
                 article.classList.remove('news-item--expanded');
-                body.hidden = true;
-                toggleBtn.setAttribute('aria-expanded', 'false');
+                content.hidden = true;
+                header.setAttribute('aria-expanded', 'false');
             } else {
                 article.classList.add('news-item--expanded');
-                body.hidden = false;
-                toggleBtn.setAttribute('aria-expanded', 'true');
+                content.hidden = false;
+                header.setAttribute('aria-expanded', 'true');
+            }
+        };
+
+        header.addEventListener('click', toggleAccordion);
+        
+        // Підтримка клавіатури
+        header.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleAccordion();
             }
         });
 
-        newsListEl.appendChild(article);
+        fragment.appendChild(article);
     });
+
+    newsListEl.appendChild(fragment);
 };
 
-document.addEventListener('DOMContentLoaded', initNews);
+document.addEventListener('DOMContentLoaded', renderNews);

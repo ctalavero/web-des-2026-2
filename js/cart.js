@@ -16,8 +16,12 @@ const cartFooter = document.getElementById('cart-footer');
 const cartTotalEl = document.getElementById('cart-total');
 const catalogGrid = document.getElementById('products-grid'); // Делегування подій для кнопок "В кошик"
 
-// Стан кошика (зберігаємо { id, quantity })
-let cart = [];
+// Стан кошика (завантажуємо з localStorage)
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+const saveCart = () => {
+    localStorage.setItem('cart', JSON.stringify(cart));
+};
 
 // ========== UI КОШИКА (ВІДКРИТТЯ/ЗАКРИТТЯ) ==========
 const openCart = () => {
@@ -61,11 +65,13 @@ const addToCart = (id) => {
     } else {
         cart.push({ id, quantity: 1 });
     }
+    saveCart();
     updateCartUI();
 };
 
 const removeFromCart = (id) => {
     cart = cart.filter(item => item.id !== id);
+    saveCart();
     updateCartUI();
 };
 
@@ -76,6 +82,7 @@ const updateQuantity = (id, delta) => {
         if (item.quantity <= 0) {
             removeFromCart(id);
         } else {
+            saveCart();
             updateCartUI();
         }
     }
@@ -104,6 +111,8 @@ const updateCartUI = () => {
         cartEmptyEl.hidden = true;
         cartFooter.hidden = false;
 
+        const fragment = document.createDocumentFragment();
+
         cart.forEach(cartItem => {
             const product = PRODUCTS.find(p => p.id === cartItem.id);
             if (!product) return;
@@ -125,8 +134,9 @@ const updateCartUI = () => {
                 </div>
                 <button class="cart-item__remove" data-id="${product.id}" aria-label="Видалити" title="Видалити товар">🗑️</button>
             `;
-            cartListEl.appendChild(li);
+            fragment.appendChild(li);
         });
+        cartListEl.appendChild(fragment);
     }
 
     // 3. Оновлення суми
@@ -149,6 +159,10 @@ cartListEl.addEventListener('click', (e) => {
 document.getElementById('cart-checkout-btn').addEventListener('click', () => {
     alert('Дякуємо за замовлення! Ця функція знаходиться у розробці (lab3/4).');
     cart = [];
+    saveCart();
     updateCartUI();
     closeCart();
 });
+
+// Ініціалізація UI кошика при завантаженні (для бейджа)
+document.addEventListener('DOMContentLoaded', updateCartUI);

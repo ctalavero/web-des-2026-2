@@ -13,6 +13,8 @@ const LOAD_MORE_COUNT = 4;
 const renderGalleryItems = (count) => {
     const itemsToRender = GALLERY_ITEMS.slice(currentCount, currentCount + count);
     
+    const fragment = document.createDocumentFragment();
+
     itemsToRender.forEach(item => {
         const div = document.createElement('div');
         div.className = 'gallery-item';
@@ -26,8 +28,10 @@ const renderGalleryItems = (count) => {
                 <span class="gallery-item__title">${item.title}</span>
             </div>
         `;
-        gridEl.appendChild(div);
+        fragment.appendChild(div);
     });
+    
+    gridEl.appendChild(fragment);
 
     currentCount += itemsToRender.length;
 

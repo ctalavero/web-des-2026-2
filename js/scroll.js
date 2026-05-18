@@ -21,5 +21,19 @@ const scrollToTop = () => {
     });
 };
 
-window.addEventListener('scroll', handleScroll);
+// Оптимізація: Throttle функція для скролу
+const throttle = (func, limit) => {
+    let inThrottle;
+    return function() {
+        const args = arguments;
+        const context = this;
+        if (!inThrottle) {
+            func.apply(context, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    }
+};
+
+window.addEventListener('scroll', throttle(handleScroll, 150));
 scrollBtn.addEventListener('click', scrollToTop);
